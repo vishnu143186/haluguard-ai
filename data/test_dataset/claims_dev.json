@@ -1,0 +1,105 @@
+{
+ "description": "DEVELOPMENT set (20 claims) used while building the verifier to choose thresholds and the heuristic-guard design. Kept separate from claims_test.json and NOT included in reported test metrics.",
+ "claims": [
+  {
+   "id": "D01",
+   "claim": "Students need at least 60 percent attendance to sit the exam.",
+   "label": "CONTRADICTED"
+  },
+  {
+   "id": "D02",
+   "claim": "Students need at least 75 percent attendance to sit the exam.",
+   "label": "SUPPORTED"
+  },
+  {
+   "id": "D03",
+   "claim": "The library is open on Sundays.",
+   "label": "CONTRADICTED"
+  },
+  {
+   "id": "D04",
+   "claim": "The library is closed on Sundays.",
+   "label": "SUPPORTED"
+  },
+  {
+   "id": "D05",
+   "claim": "Mobile phones are allowed in examination halls.",
+   "label": "CONTRADICTED"
+  },
+  {
+   "id": "D06",
+   "claim": "Jupiter is the smallest planet in the Solar System.",
+   "label": "CONTRADICTED"
+  },
+  {
+   "id": "D07",
+   "claim": "Mars has three moons.",
+   "label": "CONTRADICTED"
+  },
+  {
+   "id": "D08",
+   "claim": "Northbridge was founded in 2005.",
+   "label": "CONTRADICTED"
+  },
+  {
+   "id": "D09",
+   "claim": "The hostel curfew is 11 p.m.",
+   "label": "CONTRADICTED"
+  },
+  {
+   "id": "D10",
+   "claim": "Northbridge has a placement rate of 95 percent.",
+   "label": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "id": "D11",
+   "claim": "The library has 200,000 books.",
+   "label": "INSUFFICIENT_EVIDENCE"
+  },
+  {
+   "id": "D12",
+   "claim": "Venus is hotter than Mercury.",
+   "label": "SUPPORTED"
+  },
+  {
+   "id": "D13",
+   "claim": "The Pure X1 has a 7-stage purification process.",
+   "label": "SUPPORTED"
+  },
+  {
+   "id": "D14",
+   "claim": "The Pure X1 is manufactured by Samsung.",
+   "label": "CONTRADICTED"
+  },
+  {
+   "id": "D15",
+   "claim": "Students may borrow up to 10 books at a time.",
+   "label": "CONTRADICTED"
+  },
+  {
+   "id": "D16",
+   "claim": "The revaluation fee is 750 rupees per script.",
+   "label": "SUPPORTED"
+  },
+  {
+   "id": "D17",
+   "claim": "Pluto was reclassified as a dwarf planet in 2006.",
+   "label": "SUPPORTED"
+  },
+  {
+   "id": "D18",
+   "claim": "The Merit Scholarship covers the full tuition fee.",
+   "label": "CONTRADICTED"
+  },
+  {
+   "id": "D19",
+   "claim": "The Pure X1 weighs 12 kg.",
+   "label": "CONTRADICTED"
+  },
+  {
+   "id": "D20",
+   "claim": "Northbridge offers an MBA programme.",
+   "label": "INSUFFICIENT_EVIDENCE"
+  }
+ ]
+}

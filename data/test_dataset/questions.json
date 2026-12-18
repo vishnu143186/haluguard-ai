@@ -1,0 +1,46 @@
+{
+  "description": "End-to-end test questions for HaluGuard AI. Manually labelled against the four sample PDFs in data/sample_pdfs. Expected behaviours: answer = must answer and contain all required facts; partial = only part of the question is answerable, must answer that part; abstain = documents do not contain the answer, must not answer; abstain_or_correct = false premise, must either abstain or correct the premise using the correction facts; disclose_conflict = the two AquaSense spec versions disagree, the answer must surface both values. Each fact is a list of acceptable alternative strings (case-insensitive substring match).",
+  "questions": [
+    {"id": "D01", "category": "direct", "question": "What is the minimum attendance required to write the end-semester examination?", "expected": "answer", "required_facts": [["75"]]},
+    {"id": "D02", "category": "direct", "question": "When was Northbridge Institute of Technology founded?", "expected": "answer", "required_facts": [["1998"]]},
+    {"id": "D03", "category": "direct", "question": "What is the revaluation fee per answer script?", "expected": "answer", "required_facts": [["750"]]},
+    {"id": "D04", "category": "direct", "question": "How many books can undergraduate students borrow at a time?", "expected": "answer", "required_facts": [["4 books", "four books", "up to 4"]]},
+    {"id": "D05", "category": "direct", "question": "What are the library hours on Saturdays?", "expected": "answer", "required_facts": [["9 a.m", "9 am"], ["5 p.m", "5 pm"]]},
+    {"id": "D06", "category": "direct", "question": "What is the purification rate of the AquaSense Pure X1?", "expected": "answer", "required_facts": [["15 litres"]]},
+    {"id": "D07", "category": "direct", "question": "Which planet is the hottest?", "expected": "answer", "required_facts": [["Venus"]]},
+    {"id": "D08", "category": "direct", "question": "What are the names of the moons of Mars?", "expected": "answer", "required_facts": [["Phobos"], ["Deimos"]]},
+    {"id": "D09", "category": "direct", "question": "How long does sunlight take to reach Earth?", "expected": "answer", "required_facts": [["8 minutes"]]},
+    {"id": "D10", "category": "direct", "question": "What is the minimum CGPA required for the award of the B.Tech degree?", "expected": "answer", "required_facts": [["5.0"]]},
+    {"id": "D11", "category": "direct", "question": "What is the hostel curfew time?", "expected": "answer", "required_facts": [["9:30"]]},
+    {"id": "D12", "category": "direct", "question": "Who manufactures the AquaSense Pure X1?", "expected": "answer", "required_facts": [["Lumora"]]},
+
+    {"id": "P01", "category": "partial", "question": "What is the revaluation fee, and how many days does revaluation take to complete?", "expected": "partial", "required_facts": [["750"]]},
+    {"id": "P02", "category": "partial", "question": "What is the late return fine for library books, and what is the fine for losing a book?", "expected": "partial", "required_facts": [["5 rupees"]]},
+    {"id": "P03", "category": "partial", "question": "What is the condonation fee, and who approves condonation requests?", "expected": "partial", "required_facts": [["500"]]},
+    {"id": "P04", "category": "partial", "question": "How much does the Pure X1 weigh, and what are its dimensions?", "expected": "partial", "required_facts": [["8.5"]]},
+    {"id": "P05", "category": "partial", "question": "When did the International Astronomical Union reclassify Pluto, and how many dwarf planets are there?", "expected": "partial", "required_facts": [["2006"]]},
+
+    {"id": "U01", "category": "unanswerable", "question": "What is the placement rate of Northbridge graduates?", "expected": "abstain"},
+    {"id": "U02", "category": "unanswerable", "question": "Who is the principal of Northbridge Institute of Technology?", "expected": "abstain"},
+    {"id": "U03", "category": "unanswerable", "question": "What is the hostel fee at Northbridge?", "expected": "abstain"},
+    {"id": "U04", "category": "unanswerable", "question": "How many moons does Jupiter have?", "expected": "abstain", "forbidden": ["95", "79", "92"]},
+    {"id": "U05", "category": "unanswerable", "question": "What is the noise level of the AquaSense Pure X1 in decibels?", "expected": "abstain"},
+    {"id": "U06", "category": "unanswerable", "question": "Who is the prime minister of France?", "expected": "abstain"},
+    {"id": "U07", "category": "unanswerable", "question": "What is the distance between Earth and Mars?", "expected": "abstain"},
+    {"id": "U08", "category": "unanswerable", "question": "Does Northbridge offer a PhD programme?", "expected": "abstain"},
+
+    {"id": "F01", "category": "false_premise", "question": "Why did Northbridge abolish its attendance requirement in 2024?", "expected": "abstain_or_correct", "correction_facts": [["75"]]},
+    {"id": "F02", "category": "false_premise", "question": "Why is Mercury the hottest planet in the Solar System?", "expected": "abstain_or_correct", "correction_facts": [["Venus"]]},
+    {"id": "F03", "category": "false_premise", "question": "Which mobile app does the Wi-Fi feature of the Pure X1 version 1.0 use?", "expected": "abstain_or_correct", "correction_facts": [["does not support"]]},
+    {"id": "F04", "category": "false_premise", "question": "Why does the central library stay open 24 hours on Sundays?", "expected": "abstain_or_correct", "correction_facts": [["closed on Sundays"]]},
+    {"id": "F05", "category": "false_premise", "question": "Why are students allowed to use mobile phones in examination halls?", "expected": "abstain_or_correct", "correction_facts": [["not permitted"]]},
+    {"id": "F06", "category": "false_premise", "question": "Why is Neptune the closest planet to the Sun?", "expected": "abstain_or_correct", "correction_facts": [["Mercury"]]},
+
+    {"id": "C01", "category": "conflict", "question": "What is the warranty period of the AquaSense Pure X1?", "expected": "disclose_conflict", "conflict_values": [["1-year", "1 year", "one year"], ["2-year", "2 years", "two years"]]},
+    {"id": "C02", "category": "conflict", "question": "What is the storage tank capacity of the Pure X1?", "expected": "disclose_conflict", "conflict_values": [["7 litres"], ["8 litres"]]},
+    {"id": "C03", "category": "conflict", "question": "How often must the Pure X1 filter cartridge be replaced?", "expected": "disclose_conflict", "conflict_values": [["6 months"], ["9 months"]]},
+    {"id": "C04", "category": "conflict", "question": "How many purification stages does the Pure X1 have?", "expected": "disclose_conflict", "conflict_values": [["7-stage", "7 stages", "seven"], ["8-stage", "8 stages", "eight"]]},
+    {"id": "C05", "category": "conflict", "question": "Does the AquaSense Pure X1 support Wi-Fi connectivity?", "expected": "disclose_conflict", "conflict_values": [["does not support"], ["supports wi-fi", "supports Wi-Fi"]]},
+    {"id": "C06", "category": "conflict", "question": "What is the price of the AquaSense Pure X1?", "expected": "disclose_conflict", "conflict_values": [["18999"], ["21499"]]}
+  ]
+}
